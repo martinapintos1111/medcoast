@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCoast®</title>
+</head>
+<body>
+    <img src="img/logo.png" alt="Logo MedCoast®" class="logo">
+    <button class="btn" onclick="location.href='especialistas.php'">Especialistas</button>
+        <button class="btn" onclick="location.href='iniciar_sesion.php'">Iniciar Sesión</button>
+        <button class="btn" onclick="location.href='registrarse_paciente.php'">Registrarme</button>
+        <h1>Bienvenido a MedCoast®</h1>
+        <h2>Hace tu consulta</h2>
+        <label for="modalidad">Modalidad</label>
+        <select id="modalidad" name="modalidad" required>
+            <option value="prescencial">Prescencial</option>
+            <option value="en_linea">En linea</option>
+        </select><br><br>
+
+            <select id="especialidades" name="especialidades" required>
+            <option value="" disabled selected>Selecciona una especialidad</option>
+            <option value="prescencial">ejemplo1</option>
+            <option value="en_linea">Ejemplo2</option>
+        </select><br><br>
+                <button class="btn" onclick="location.href='ayuda.php'">¿No estas seguro de cual elegir?</button>
+    <h2>Mapa de especialistas</h2>
+<select id="localidades" name="localidades" required>
+    <option value="" disabled selected>Selecciona una localidad</option>
+    <option value="san_clemente_del_tuyu">San Clemente del Tuyú</option>
+    <option value="las_toninas">Las Toninas</option>
+    <option value="costa_chica">Costa Chica</option>
+    <option value="santa_teresita">Santa Teresita</option>
+    <option value="mar_del_tuyu">Mar del Tuyú</option>
+    <option value="costa_del_este">Costa del Este</option>
+    <option value="aguas_verdes">Aguas Verdes</option>
+    <option value="la_lucila_del_mar">La Lucila del Mar</option>
+    <option value="costa_azul">Costa Azul</option>
+    <option value="san_bernardo">San Bernardo del Tuyú</option>
+    <option value="mar_de_ajo">Mar de Ajó</option>
+    <option value="nueva_atlantis">Nueva Atlantis</option>
+    <option value="pinar_del_sol">Pinar del Sol</option>
+    <option value="costa_esmeralda">Costa Esmeralda</option>
+</select>
+<br><br>
+<h2>Nuestros especialistas mejor valorados:</h2>
+<footer>
+    <img src="img/logo.png" alt="Logo MedCoast®" class="logo">
+    <p>Nuestros contactos:</p>
+        <button type="button" class="btn-ig">Instagram</button>
+    <button type="button">Gmail</button>
+    <button type="button">Twitter</button>
+    <button type="button">Facebook</button>
+
+</body>
+</html>
