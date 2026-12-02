@@ -1,56 +1,336 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MedCoast®</title>
-</head>
-<body>
-    <img src="img/logo.png" alt="Logo MedCoast®" class="logo">
-    <button class="btn" onclick="location.href='especialistas.php'">Especialistas</button>
-        <button class="btn" onclick="location.href='iniciar_sesion.php'">Iniciar Sesión</button>
-        <button class="btn" onclick="location.href='registrarse_paciente.php'">Registrarme</button>
-        <h1>Bienvenido a MedCoast®</h1>
-        <h2>Hace tu consulta</h2>
-        <label for="modalidad">Modalidad</label>
-        <select id="modalidad" name="modalidad" required>
-            <option value="prescencial">Prescencial</option>
-            <option value="en_linea">En linea</option>
-        </select><br><br>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Med Coast: encontrá especialistas médicos en la Costa Atlántica y sacá tu consulta presencial o en línea.">
+<title>Med Coast | Especialistas médicos en la Costa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-            <select id="especialidades" name="especialidades" required>
-            <option value="" disabled selected>Selecciona una especialidad</option>
-            <option value="prescencial">ejemplo1</option>
-            <option value="en_linea">Ejemplo2</option>
-        </select><br><br>
-                <button class="btn" onclick="location.href='ayuda.php'">¿No estas seguro de cual elegir?</button>
-    <h2>Mapa de especialistas</h2>
-<select id="localidades" name="localidades" required>
-    <option value="" disabled selected>Selecciona una localidad</option>
-    <option value="san_clemente_del_tuyu">San Clemente del Tuyú</option>
-    <option value="las_toninas">Las Toninas</option>
-    <option value="costa_chica">Costa Chica</option>
-    <option value="santa_teresita">Santa Teresita</option>
-    <option value="mar_del_tuyu">Mar del Tuyú</option>
-    <option value="costa_del_este">Costa del Este</option>
-    <option value="aguas_verdes">Aguas Verdes</option>
-    <option value="la_lucila_del_mar">La Lucila del Mar</option>
-    <option value="costa_azul">Costa Azul</option>
-    <option value="san_bernardo">San Bernardo del Tuyú</option>
-    <option value="mar_de_ajo">Mar de Ajó</option>
-    <option value="nueva_atlantis">Nueva Atlantis</option>
-    <option value="pinar_del_sol">Pinar del Sol</option>
-    <option value="costa_esmeralda">Costa Esmeralda</option>
-</select>
-<br><br>
-<h2>Nuestros especialistas mejor valorados:</h2>
-<footer>
-    <img src="img/logo.png" alt="Logo MedCoast®" class="logo">
-    <p>Nuestros contactos:</p>
-        <button type="button" class="btn-ig">Instagram</button>
-    <button type="button">Gmail</button>
-    <button type="button">Twitter</button>
-    <button type="button">Facebook</button>
+<style>
+:root{
+  --ink:#10303d;
+  --muted:#5b7580;
+  --teal:#0f8b8d;
+  --teal-dark:#0a6c6e;
+  --mist:#f3f9f9;
+  --soft:#e2f2f1;
+  --line:#d9e7e8;
+  --star:#f2a516;
+  --radius:18px;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+
+/* ---------- Header ---------- */
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-content{max-width:1120px;margin:auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem}
+.logo{width:42px;height:42px;object-fit:contain}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.93rem}
+.nav a:hover{color:var(--teal)}
+.nav .register-btn{background:var(--teal);color:#fff;padding:10px 20px;border-radius:999px;transition:background .2s}
+.nav .register-btn:hover{background:var(--teal-dark);color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 380px at 85% -10%,var(--soft),transparent 70%),
+    linear-gradient(180deg,var(--mist),#fff);
+  text-align:center;padding:72px 24px 80px;
+}
+.hero h1{
+  max-width:760px;margin:0 auto 14px;
+  font-size:clamp(2rem,5.2vw,3.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.12;
+}
+.hero-subtitle{max-width:540px;margin:0 auto 34px;color:var(--muted);font-size:1.05rem}
+
+/* Pastilla de búsqueda: los tres controles forman una sola píldora */
+.consulta-pill{
+  display:flex;align-items:center;
+  max-width:700px;margin:auto;padding:6px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 14px 40px rgba(16,48,61,.10);
+}
+.consulta-pill select{
+  flex:1 1 0;min-width:0;border:0;background:transparent;
+  padding:14px 38px 14px 24px;
+  font:inherit;font-weight:600;font-size:.95rem;color:var(--ink);
+  appearance:none;-webkit-appearance:none;cursor:pointer;border-radius:999px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f8b8d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;
+}
+.consulta-pill select:hover{background-color:var(--mist)}
+.consulta-pill select:focus-visible{outline-offset:-3px}
+.divider{flex:none;width:1px;height:28px;background:var(--line)}
+.btn{
+  flex:none;border:0;border-radius:999px;padding:14px 30px;margin-left:6px;cursor:pointer;
+  background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:.95rem;transition:background .2s;
+}
+.btn:hover{background:var(--teal-dark)}
+.help-link{display:inline-block;margin-top:18px;color:var(--teal-dark);font-size:.92rem;font-weight:600;text-underline-offset:3px}
+
+/* ---------- Secciones ---------- */
+.section{max-width:1120px;margin:auto;padding:64px 24px 0}
+.section-head{margin-bottom:24px}
+.section-title{font-size:1.6rem;font-weight:800;letter-spacing:-.015em}
+.section-sub{color:var(--muted);margin-top:4px}
+
+/* Mapa */
+.map-box{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.map-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--mist)}
+.map-bar label{font-weight:600;font-size:.92rem}
+.localidad-select{
+  padding:9px 38px 9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;
+  font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer;
+}
+.map-wrapper{height:clamp(260px,42vw,380px)}
+.map-wrapper iframe{width:100%;height:100%;border:0;display:block}
+
+/* Especialistas */
+.especialistas-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.especialista-card{
+  display:flex;flex-direction:column;gap:16px;height:100%;
+  padding:22px;border:1px solid var(--line);border-radius:var(--radius);
+  background:#fff;text-decoration:none;color:inherit;
+  transition:border-color .2s,box-shadow .2s;
+}
+.especialista-card:hover{border-color:var(--teal);box-shadow:0 10px 28px rgba(15,139,141,.12)}
+.especialista-header{display:flex;align-items:center;gap:14px}
+.avatar-circle{
+  flex:none;width:52px;height:52px;border-radius:50%;
+  background:var(--soft);color:var(--teal-dark);font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.especialista-info h3{font-size:1rem;font-weight:700}
+.especialista-info span{font-size:.88rem;color:var(--muted)}
+.especialista-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem}
+.rating{font-weight:700}
+.rating::before{content:"★ ";color:var(--star)}
+.ver{color:var(--teal-dark);font-weight:700}
+
+/* ---------- Footer ---------- */
+.footer{margin-top:80px;background:var(--ink);color:#d6e6ea;padding:48px 24px 32px}
+.footer-content{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:28px}
+.footer .brand{color:#fff}
+.footer-title{color:#fff;font-weight:700;margin-bottom:12px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{color:#d6e6ea;text-underline-offset:3px}
+.footer-links a:hover{color:#fff}
+.copy{max-width:1120px;margin:32px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;color:#9bb4bc}
+
+/* ---------- Responsive ---------- */
+@media(max-width:768px){
+  .header{position:static}
+  .header-content{padding:12px 16px}
+  .nav{gap:14px}
+  .nav a{font-size:.85rem}
+  .nav .register-btn{padding:8px 14px}
+  .hero{padding:48px 16px 56px}
+
+  /* En móvil la pastilla se apila pero sigue siendo una sola pieza */
+  .consulta-pill{flex-direction:column;align-items:stretch;border-radius:28px;max-width:380px}
+  .consulta-pill select{padding:14px 40px 14px 20px}
+  .divider{width:auto;height:1px;margin:0 16px}
+  .btn{margin:6px 0 0;padding:14px}
+  .section{padding:48px 16px 0}
+  .footer-content{flex-direction:column;align-items:flex-start}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <a href="index.html" class="brand" aria-label="Med Coast, inicio">
+      <img src="img/logo.png" alt="" class="logo" width="42" height="42">
+      Med Coast
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a href="especialistas.php">Especialistas</a>
+      <a href="iniciar_sesion.php">Iniciar sesión</a>
+      <a href="registros.html" class="register-btn">Registrate</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Encontrá al especialista que necesitás, cerca de vos</h1>
+    <p class="hero-subtitle">Elegí cómo querés atenderte y la especialidad. Te mostramos los profesionales disponibles en la Costa.</p>
+
+    <form class="consulta-pill" action="especialistas.php" method="get">
+      <select id="modalidad" name="modalidad" aria-label="Modalidad de la consulta">
+        <option value="presencial">Presencial</option>
+        <option value="en_linea">En línea</option>
+      </select>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <select id="especialidad" name="especialidad" aria-label="Especialidad" required>
+        <option value="" selected disabled>Especialidad</option>
+        <option value="cardiologia">Cardiología</option>
+        <option value="pediatria">Pediatría</option>
+        <option value="dermatologia">Dermatología</option>
+        <option value="psicologia">Psicología</option>
+      </select>
+
+      <button type="submit" class="btn">Buscar</button>
+    </form>
+
+    <a href="ayuda.php" class="help-link">¿No estás seguro de cuál elegir?</a>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-mapa">
+    <div class="section-head">
+      <h2 class="section-title" id="titulo-mapa">Mapa de especialistas</h2>
+      <p class="section-sub">Elegí tu localidad para ver la zona.</p>
+    </div>
+
+    <div class="map-box">
+      <div class="map-bar">
+        <label for="localidades">Localidad</label>
+        <select id="localidades" class="localidad-select">
+          <option value="-36.356,-56.723">San Clemente del Tuyú</option>
+          <option value="-36.486,-56.695">Las Toninas</option>
+          <option value="-36.542,-56.689">Santa Teresita</option>
+          <option value="-36.577,-56.688" selected>Mar del Tuyú</option>
+          <option value="-36.680,-56.678">San Bernardo</option>
+          <option value="-36.724,-56.677">Mar de Ajó</option>
+        </select>
+      </div>
+
+      <div class="map-wrapper">
+        <iframe
+          id="mapFrame"
+          title="Mapa de la localidad elegida"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=-36.577,-56.688&z=14&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-top">
+    <div class="section-head">
+      <h2 class="section-title" id="titulo-top">Especialistas mejor valorados</h2>
+      <p class="section-sub">Los profesionales con mejores opiniones de pacientes.</p>
+    </div>
+
+    <ul class="especialistas-grid">
+      <li>
+        <a class="especialista-card" href="especialistas.php?especialidad=cardiologia">
+          <div class="especialista-header">
+            <span class="avatar-circle" aria-hidden="true">JP</span>
+            <div class="especialista-info">
+              <h3>Dr. Juan Pérez</h3>
+              <span>Cardiología</span>
+            </div>
+          </div>
+          <div class="especialista-footer">
+            <span class="rating" aria-label="Valoración 4,9 de 5">4,9</span>
+            <span class="ver">Ver perfil</span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="especialista-card" href="especialistas.php?especialidad=pediatria">
+          <div class="especialista-header">
+            <span class="avatar-circle" aria-hidden="true">MG</span>
+            <div class="especialista-info">
+              <h3>Dra. María Gómez</h3>
+              <span>Pediatría</span>
+            </div>
+          </div>
+          <div class="especialista-footer">
+            <span class="rating" aria-label="Valoración 4,8 de 5">4,8</span>
+            <span class="ver">Ver perfil</span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="especialista-card" href="especialistas.php?especialidad=psicologia">
+          <div class="especialista-header">
+            <span class="avatar-circle" aria-hidden="true">LS</span>
+            <div class="especialista-info">
+              <h3>Lic. Laura Soto</h3>
+              <span>Psicología</span>
+            </div>
+          </div>
+          <div class="especialista-footer">
+            <span class="rating" aria-label="Valoración 5 de 5">5,0</span>
+            <span class="ver">Ver perfil</span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="especialista-card" href="especialistas.php?especialidad=dermatologia">
+          <div class="especialista-header">
+            <span class="avatar-circle" aria-hidden="true">AR</span>
+            <div class="especialista-info">
+              <h3>Dr. Andrés Ruiz</h3>
+              <span>Dermatología</span>
+            </div>
+          </div>
+          <div class="especialista-footer">
+            <span class="rating" aria-label="Valoración 4,7 de 5">4,7</span>
+            <span class="ver">Ver perfil</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <a href="index.html" class="brand">
+      <img src="img/logo.png" alt="" class="logo" width="42" height="42">
+      Med Coast
+    </a>
+
+    <div>
+      <p class="footer-title">Contactanos</p>
+      <div class="footer-links">
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="mailto:contacto@medcoast.com">Gmail</a>
+      </div>
+    </div>
+  </div>
+  <p class="copy">© 2026 Med Coast. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  const localidades = document.getElementById("localidades");
+  const mapFrame = document.getElementById("mapFrame");
+
+  localidades.addEventListener("change", () => {
+    mapFrame.src = "https://maps.google.com/maps?q=" +
+      encodeURIComponent(localidades.value) + "&z=14&output=embed";
+  });
+</script>
 
 </body>
 </html>
